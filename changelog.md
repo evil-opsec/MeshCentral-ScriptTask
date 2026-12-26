@@ -6,6 +6,15 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 ## [Known Issues]
 - None. Please feel free to submit an issue via [GitHub](https://github.com/evil-opsec/MeshCentral-ScriptTask) if you find anything.
 
+## 0.1.1 - 2026-12-26
+### Fixed
+- Refreshing the browser on the My Server > Plugins page no longer leaves ScriptTask blank.
+- A disabled or deleted plugin now closes its database, so an old instance can't keep rewriting it.
+- ScriptTask's own modules are no longer reused from cache after the plugin is disabled, deleted or reinstalled.
+
+### Removed
+- The "Open ScriptTask" button on My Server > Plugins. Click **ScriptTask** in the plugins table instead.
+
 ## [0.1.0] - 2026-12-26
 ### Added
 - Schedules by device group, tag, device list or all devices

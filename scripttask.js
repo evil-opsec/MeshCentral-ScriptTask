@@ -7,7 +7,9 @@
 
 module.exports.scripttask = function (parent) {
     const crypto = require('crypto');
-    const S = require(__dirname + '/schedule.js');
+    delete require.cache[__filename];
+    const fresh = file => { delete require.cache[require.resolve(__dirname + '/' + file)]; return require(__dirname + '/' + file); };
+    const S = fresh('schedule.js');
     const REMOTECOMMAND = 0x00020000;
     const FILETYPES = ['ps1', 'bat', 'bash'];
     const MAX_CONTENT = 1024 * 1024, MAX_OUTPUT = 100000;
@@ -43,19 +45,16 @@ module.exports.scripttask = function (parent) {
         QA('pluginScriptTask', '<iframe id="pluginIframeScriptTask" style="width:100%;height:600px;border:0" src="pluginadmin.ashx?pin=scripttask&user=1"></iframe>');
     };
 
-    // Adds an "Open ScriptTask" button to My Server > Plugins
     obj.onWebUIStartupEnd = function () { pluginHandler.scripttask.goPageEnd(typeof xxcurrentView === 'number' ? xxcurrentView : 0); };
+    // A browser refresh restores the plugin page with an empty frame, so reopen ScriptTask if it was showing.
     obj.goPageEnd = function (view) {
-        var page = document.getElementById('p42');
-        if (view != 42 || page == null || document.getElementById('stOpenButton') != null) return;
-        var div = document.createElement('div');
-        div.style.margin = '8px 0';
-        var b = document.createElement('input');
-        b.type = 'button'; b.id = 'stOpenButton'; b.value = 'Open ScriptTask';
-        if (document.getElementById('theme-stylesheet')) b.className = 'btn btn-primary btn-sm';
-        b.onclick = function () { goPlugin('scripttask', 'ScriptTask'); };
-        div.appendChild(b);
-        page.insertBefore(div, document.getElementById('p42tbl'));
+        var frame = document.getElementById('p43iframe');
+        if (view != 43 || frame == null) return;
+        try {
+            var src = frame.getAttribute('src');
+            if (src) sessionStorage.setItem('scripttask.open', src.indexOf('pin=scripttask') >= 0 ? '1' : '');
+            else if (sessionStorage.getItem('scripttask.open') === '1') setTimeout(function () { if (!frame.getAttribute('src')) goPlugin('scripttask', 'ScriptTask'); }, 0);
+        } catch (e) { }
     };
 
     obj.stReply = function (server, message) {
@@ -70,11 +69,11 @@ module.exports.scripttask = function (parent) {
 
     obj.server_startup = function () {
         registerPermissions();
-        obj.db = require(__dirname + '/db.js').CreateDB(obj.meshServer);
+        obj.db = fresh('db.js').CreateDB(obj.meshServer);
         ensureShared().catch(logError('setup'));
         obj.timer = setInterval(() => {
             const active = obj.meshServer.pluginHandler.plugins.scripttask;
-            if (active !== obj) { clearInterval(obj.timer); return; } // disabled or reloaded
+            if (active !== obj) { clearInterval(obj.timer); obj.db.close(); return; } // disabled, deleted or reloaded
             obj.tick().catch(logError('queue run'));
         }, 20000);
     };

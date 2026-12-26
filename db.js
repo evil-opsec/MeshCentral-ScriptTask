@@ -29,7 +29,8 @@ module.exports.CreateDB = function (meshserver) {
                 find: (query, sort, limit) => { let r = c.find(query); if (sort) r = r.sort(sort); if (limit) r = r.limit(limit); return r.toArray(); },
                 insert: doc => c.insertOne(doc).then(r => String(r.insertedId)),
                 update: (query, set) => c.updateMany(query, { $set: set }),
-                remove: query => c.deleteMany(query)
+                remove: query => c.deleteMany(query),
+                close: () => client.close()
             };
         });
     } else {
@@ -45,11 +46,13 @@ module.exports.CreateDB = function (meshserver) {
             find: (query, sort, limit) => run(cb => { let r = store.find(query); if (sort) r = r.sort(sort); if (limit) r = r.limit(limit); r.exec(cb); }),
             insert: doc => run(cb => store.insert(doc, cb)).then(d => d._id),
             update: (query, set) => run(cb => store.update(query, { $set: set }, { multi: true }, cb)),
-            remove: query => run(cb => store.remove(query, { multi: true }, cb))
+            remove: query => run(cb => store.remove(query, { multi: true }, cb)),
+            close: () => (store.stopAutocompaction || store.persistence.stopAutocompaction).call(store.stopAutocompaction ? store : store.persistence)
         });
     }
 
     return {
+        close: () => backend.then(b => b.close()).catch(() => { }),
         find: (query, sort, limit) => backend.then(b => b.find(q(query), sort, limit)).then(docs => docs.map(out)),
         get: id => (typeof id !== 'string' || !id) ? Promise.resolve(null)
             : backend.then(b => b.find(q({ _id: id }))).then(d => d.length ? out(d[0]) : null),
