@@ -1,18 +1,18 @@
 {
   "name": "ScriptTask",
   "shortName": "scripttask",
-  "version": "0.0.20",
+  "version": "0.1.0",
   "author": "Ryan Blenis",
-  "description": "Script (PowerShell, BAT, Bash) runner for endpoints",
-  "hasAdminPanel": false,
-  "homepage": "https://github.com/ryanblenis/MeshCentral-ScriptTask",
-  "changelogUrl": "https://raw.githubusercontent.com/ryanblenis/MeshCentral-ScriptTask/master/changelog.md",
-  "configUrl": "https://raw.githubusercontent.com/ryanblenis/MeshCentral-ScriptTask/master/config.json",
-  "downloadUrl": "https://github.com/ryanblenis/MeshCentral-ScriptTask/archive/master.zip",
+  "description": "Run and schedule PowerShell, BAT and Bash scripts on devices, groups and tags",
+  "hasAdminPanel": true,
+  "homepage": "https://github.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask",
+  "changelogUrl": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask/master/changelog.md",
+  "configUrl": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask/master/config.json",
+  "downloadUrl": "https://github.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask/archive/master.zip",
   "repository": {
     "type": "git",
-    "url": "https://github.com/ryanblenis/MeshCentral-ScriptTask.git"
+    "url": "https://github.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask.git"
   },
-  "versionHistoryUrl": "https://api.github.com/repos/ryanblenis/MeshCentral-ScriptTask/tags",
+  "versionHistoryUrl": "https://api.github.com/repos/YOUR_GITHUB_USER/MeshCentral-ScriptTask/tags",
   "meshCentralCompat": ">=1.1.35"
 }

@@ -4,7 +4,17 @@ All notable changes to this project will be documented in this file.
 The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.0.0/).
 
 ## [Known Issues]
-- None. Please feel free to submit an issue via [GitHub](https://github.com/ryanblenis/MeshCentral-ScriptTask) if you find anything.
+- None. Please feel free to submit an issue via [GitHub](https://github.com/evil-opsec/MeshCentral-ScriptTask) if you find anything.
+
+## [0.1.0] - 2026-12-26
+### Added
+- Schedules by device group, tag, device list or all devices
+- Free-form intervals, set times of day, once-per-device schedules, pause and resume
+- OS bundles (different script per operating system)
+- Page under My Server > Plugins; native classic and modern UI
+### Fixed
+- Running scripts and editing the library were not permission checked
+- Agents could read and complete jobs belonging to other devices
 
 ## [0.0.20] - 2025-01-08
 ### Fixed

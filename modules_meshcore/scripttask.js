@@ -26,11 +26,11 @@ var dbg = function(str) {
     logStream.end('\n');
 }
 
-Array.prototype.remove = function(from, to) {
-  var rest = this.slice((to || from) + 1 || this.length);
-  this.length = from < 0 ? this.length + from : from;
-  return this.push.apply(this, rest);
-};
+function removeRunning(jobId) {
+    var i = runningJobs.indexOf(jobId);
+    if (i !== -1) runningJobs.splice(i, 1);
+    delete runningJobPIDs[jobId];
+}
 
 function consoleaction(args, rights, sessionid, parent) {
     isWsconnection = false;
@@ -80,18 +80,13 @@ function consoleaction(args, rights, sessionid, parent) {
         case 'cacheScript':
             var sObj = args.script;
             cacheScript(sObj);
-            var setRun = [];
-            if (pendingDownload.length) {
-                pendingDownload.forEach(function(pd, k) { 
-                    if (pd.scriptId == sObj._id && pd.scriptHash == sObj.contentHash) {
-                        if (setRun.indexOf(pd) === -1) {
-                            runScript(sObj, pd);
-                            setRun.push(pd);
-                        }
-                        pendingDownload.remove(k);
-                    }
-                });
-            }
+            // run every job that was waiting for this script
+            var waiting = pendingDownload;
+            pendingDownload = [];
+            waiting.forEach(function(pd) {
+                if (pd.scriptId == sObj._id && pd.scriptHash == sObj.contentHash) runScript(sObj, pd);
+                else pendingDownload.push(pd);
+            });
         break;
         case 'clearAll':
             clearCache();
@@ -129,8 +124,7 @@ function consoleaction(args, rights, sessionid, parent) {
 
 function finalizeJob(job, retVal, errVal) {
     if (errVal != null && errVal.stack != null) errVal = errVal.stack;
-    runningJobs.remove(runningJobs.indexOf(job.jobId));
-    if (typeof runningJobPIDs[job.jobId] != 'undefined') delete runningJobPIDs[job.jobId];
+    removeRunning(job.jobId);
     mesh.SendCommand({ 
         "action": "plugin", 
         "plugin": "scripttask",
@@ -437,12 +431,11 @@ function runScript(sObj, jObj) {
             dbg('Got process list');
             dbg('There are currently ' + runningJobs.length + ' running jobs.');
             if (runningJobs.length) {
-                runningJobs.forEach(function (jobId, idx) {
+                runningJobs.slice().forEach(function (jobId) {
                     dbg('Checking for running job: ' + jobId + ' with PID ' + runningJobPIDs[jobId]);
                     if (typeof plist[runningJobPIDs[jobId]] == 'undefined' || typeof plist[runningJobPIDs[jobId]].cmd != 'string') {
                         dbg('Found job with no process. Removing running status.');
-                        delete runningJobPIDs[jobId];
-                        runningJobs.remove(runningJobs.indexOf(idx));
+                        removeRunning(jobId);
                         //dbg('RunningJobs: ' + JSON.stringify(runningJobs));
                         //dbg('RunningJobsPIDs: ' + JSON.stringify(runningJobPIDs));
                     }
@@ -451,13 +444,12 @@ function runScript(sObj, jObj) {
         });
     }
     if (jobIsRunning(jObj)) { dbg('Job already running job id [' + jObj.jobId + ']. Skipping.'); return; }
+    // work on a copy: several jobs can share one script object
+    sObj = JSON.parse(JSON.stringify(sObj));
     if (jObj.replaceVars != null) {
-        Object.getOwnPropertyNames(jObj.replaceVars).forEach(function(key) {
-          var val = jObj.replaceVars[key];
-          sObj.content = sObj.content.replace(new RegExp('#'+key+'#', 'g'), val);
-          dbg('replacing var '+ key + ' with ' + val);
+        sObj.content = sObj.content.replace(/#([A-Za-z0-9_:]+)#/g, function (match, key) {
+            return Object.prototype.hasOwnProperty.call(jObj.replaceVars, key) ? String(jObj.replaceVars[key]) : 'VAR_NOT_FOUND';
         });
-        sObj.content = sObj.content.replace(new RegExp('#(.*?)#', 'g'), 'VAR_NOT_FOUND');
     }
     runningJobs.push(jObj.jobId);
     dbg('Running Script '+ sObj._id);
@@ -472,7 +464,7 @@ function runScript(sObj, jObj) {
             runBash(sObj, jObj);
         break;
         default:
-            dbg('Unknown filetype: '+ sObj.filetype);
+            finalizeJob(jObj, null, 'Unknown script type: ' + sObj.filetype);
         break;
     }
 }

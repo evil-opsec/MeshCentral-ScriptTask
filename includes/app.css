@@ -1,0 +1,82 @@
+/* Loaded after MeshCentral's own stylesheets. */
+html, body { margin: 0 !important; padding: 0 !important; height: auto !important; min-height: 0 !important; overflow: auto !important; }
+body { padding: 8px 2px !important; }
+body.devicetab { overflow: hidden !important; }
+[hidden] { display: none !important; }
+.st-bar, .st-row { display: flex; flex-wrap: wrap; gap: 6px; align-items: center; margin-bottom: 8px; }
+.st-gap { width: 12px; }
+.st-main { display: flex; gap: 12px; align-items: flex-start; }
+.st-tree { width: 250px; flex: none; border: 1px solid #ccc; max-height: 640px; overflow: auto; min-height: 300px; padding: 4px 0; }
+.st-content { flex: 1; min-width: 0; overflow-x: auto; }
+.st-item { cursor: pointer; padding-top: 3px; padding-bottom: 3px; white-space: nowrap; user-select: none; }
+.st-type, .st-sub { font-size: 85%; opacity: .65; }
+.st-empty { padding: 20px 4px; opacity: .65; }
+.st-check { display: inline-flex; gap: 5px; align-items: center; margin: 0 8px 6px 0; cursor: pointer; }
+.st-table { width: 100%; margin-top: 6px; }
+.st-table th, .st-table td { vertical-align: top; text-align: left; }
+.st-actions a { margin-right: 10px; white-space: nowrap; }
+.st-off td { opacity: .55; }
+.st-filter { width: auto; }
+.st-out { margin: 0; white-space: pre-wrap; word-break: break-word; max-width: 520px; max-height: 320px; overflow: auto; background: none; color: inherit; border: 0; padding: 0; }
+.st-clip { max-height: 3.9em; overflow: hidden; }
+.st-status-Error { color: #c0262d; }
+.st-status-Completed { color: #1a7f37; }
+.st-title { margin: 4px 0 12px; font-size: 1.15em; }
+.st-form { max-width: 860px; margin-bottom: 12px; }
+.st-field { display: flex; gap: 12px; margin-bottom: 14px; }
+.st-field > :first-child { width: 110px; flex: none; font-weight: bold; }
+.st-field > :last-child { flex: 1; min-width: 0; }
+.st-list { border: 1px solid #ccc; max-height: 190px; overflow: auto; margin: 6px 0; padding: 4px 8px; }
+.st-list label { display: block; cursor: pointer; }
+.st-code { width: 100%; box-sizing: border-box; height: 380px; font-family: Consolas, Menlo, monospace !important; font-size: 13px !important; white-space: pre; }
+.st-short { display: inline-block; width: 140px !important; }
+.st-tiny { display: inline-block; width: 70px !important; }
+.st-date { width: 240px !important; }
+.st-presets { margin-top: 6px; }
+
+/* Modern UI: Bootstrap does the styling, this fills the gaps */
+.modern { background: var(--bs-body-bg) !important; color: var(--bs-body-color) !important; }
+.modern .st-tree, .modern .st-list { border-color: var(--bs-border-color); border-radius: var(--bs-border-radius); }
+.modern .st-item:hover { background: var(--bs-tertiary-bg); }
+.modern .st-sel, .modern .st-item.st-sel:hover { background: var(--bs-primary); color: #fff; }
+.modern .st-panel { padding-top: 8px; }
+.modern .alert { padding: 6px 10px; }
+.modern .form-check-input { margin: 0; }
+
+/* Classic UI: mimic default.handlebars */
+.classic { background: #fff !important; color: #000; font-family: "Trebuchet MS", Arial, Helvetica, sans-serif; font-size: 13px; }
+.classic.night { background: #000 !important; color: #ccc; }
+.classic a { color: #036; }
+.classic.night a { color: #8ab4ff; }
+.classic .btn { font: inherit; padding: 2px 10px; border: 1px solid #999; border-radius: 3px; background: linear-gradient(#fafafa, #ddd); color: #000; cursor: pointer; }
+.classic .btn:disabled { color: #999; cursor: default; }
+.classic.night .btn { background: #333; color: #ddd; border-color: #555; }
+.classic.night .btn:disabled { color: #666; }
+.classic .st-bar:first-child { background: #d3d9d6; padding: 5px; }
+.classic.night .st-bar:first-child { background: #222; }
+.classic input:not([type]), .classic input[type=number], .classic input[type=datetime-local], .classic select, .classic textarea { font: inherit; padding: 2px 4px; }
+.classic.night input, .classic.night select, .classic.night textarea { background: #111; color: #ddd; border: 1px solid #555; }
+.classic .st-item:hover { background: #eee; }
+.classic.night .st-item:hover { background: #222; }
+.classic .st-sel, .classic .st-item.st-sel:hover { background: #036; color: #fff; }
+.classic .st-tabs { display: flex; list-style: none; margin: 0; padding: 0 0 6px; border-bottom: 1px dotted blue; }
+.classic .st-tabs li + li { border-left: 1px solid #000; }
+.classic.night .st-tabs li + li { border-color: #888; }
+.classic .st-tabs a { padding: 0 8px; text-decoration: none; }
+.classic .st-tabs a.active { font-weight: bold; }
+.classic .st-table { border-collapse: collapse; }
+.classic .st-table th { background: #d3d9d6; padding: 4px 6px; }
+.classic .st-table td { padding: 4px 6px; border-bottom: 1px solid #ddd; }
+.classic .st-table tbody tr:nth-child(even) { background: #f3f3f3; }
+.classic.night .st-table th { background: #333; }
+.classic.night .st-table td { border-color: #333; }
+.classic.night .st-table tbody tr:nth-child(even) { background: #111; }
+.classic .st-bad, .classic .st-good { padding: 5px 8px; margin-bottom: 8px; border: 1px solid; }
+.classic .st-bad { background: #fde8e8; color: #900; }
+.classic .st-good { background: #e9f6e9; color: #063; }
+
+@media (max-width: 800px) {
+    .st-main, .st-field { flex-direction: column; }
+    .st-tree { width: 100%; min-height: 0; max-height: 220px; }
+    .st-field > :last-child { width: 100%; }
+}
