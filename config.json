@@ -2,17 +2,17 @@
   "name": "ScriptTask",
   "shortName": "scripttask",
   "version": "0.1.0",
-  "author": "Ryan Blenis",
+  "author": "denis",
   "description": "Run and schedule PowerShell, BAT and Bash scripts on devices, groups and tags",
   "hasAdminPanel": true,
-  "homepage": "https://github.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask",
-  "changelogUrl": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask/master/changelog.md",
-  "configUrl": "https://raw.githubusercontent.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask/master/config.json",
-  "downloadUrl": "https://github.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask/archive/master.zip",
+  "homepage": "https://github.com/evil-opsec/MeshCentral-ScriptTask",
+  "changelogUrl": "https://raw.githubusercontent.com/evil-opsec/MeshCentral-ScriptTask/master/changelog.md",
+  "configUrl": "https://raw.githubusercontent.com/evil-opsec/MeshCentral-ScriptTask/master/config.json",
+  "downloadUrl": "https://github.com/evil-opsec/MeshCentral-ScriptTask/archive/master.zip",
   "repository": {
     "type": "git",
-    "url": "https://github.com/YOUR_GITHUB_USER/MeshCentral-ScriptTask.git"
+    "url": "https://github.com/evil-opsec/MeshCentral-ScriptTask.git"
   },
-  "versionHistoryUrl": "https://api.github.com/repos/YOUR_GITHUB_USER/MeshCentral-ScriptTask/tags",
+  "versionHistoryUrl": "https://api.github.com/repos/evil-opsec/MeshCentral-ScriptTask/tags",
   "meshCentralCompat": ">=1.1.35"
 }

@@ -13,13 +13,12 @@ Run and schedule PowerShell, BAT and Bash scripts on your devices. Based on
 - Permission checks (see below).
 
 ## Install
+**From the UI:** Go into **My Server > Plugins > Download plugin** and put the url `https://raw.githubusercontent.com/evil-opsec/MeshCentral-ScriptTask/master/config.json`
+
 **Manual (no GitHub needed):** copy this folder to `meshcentral-data/plugins/scripttask`, add the
 following to `settings` in `config.json`, and restart MeshCentral:
 
     "plugins": { "enabled": true, "list": ["scripttask"] }
-
-**From the UI:** push this folder to your own GitHub repository, replace `YOUR_GITHUB_USER` in
-`config.json`, then use **My Server > Plugins > Download plugin** with the raw URL of `config.json`.
 
 ## Upgrading from the original plugin
 Back up your data first (`meshcentral-data/plugin-scripttask.db`, or the `plugin_scripttask`
